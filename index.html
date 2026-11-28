@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Panda, from Penguin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+:root{--bg:#FBF5EE;--card:#FFFDF9;--text:#2C2C2A;--muted:#6E6A64;--line:#E8DCD2;--acc:#B8456A;--burg:#8B1E3F;--tint:#F3E1E4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Quicksand',sans-serif;line-height:1.6}
+.wrap{max-width:440px;margin:0 auto;padding:16px}
+.serif{font-family:'Playfair Display',serif}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.25rem;margin:0 0 1rem;text-align:center}
+.lbl{font-size:13px;color:var(--muted);margin:0 0 8px}
+button{font-family:inherit;font-size:15px;background:var(--burg);color:#fff;border:none;border-radius:999px;padding:10px 18px;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.95)}
+.hero{position:relative;overflow:hidden;background:var(--tint);border-radius:16px;padding:1.5rem 1rem;margin:0 0 1rem;text-align:center}
+.note{border:1px dashed var(--acc);border-radius:14px;padding:12px;font-size:14px;cursor:pointer;min-height:80px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;font-family:'Playfair Display',serif;background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.flip{animation:flip .45s ease}
+@keyframes flip{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+.bob2{animation:bob 2.4s ease-in-out infinite .6s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.wig{animation:wig .5s ease}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.petal{position:absolute;top:-20px;width:10px;height:14px;border-radius:60% 0 60% 0;opacity:.7;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(300px) rotate(360deg);opacity:0}}
+.ht{position:absolute;pointer-events:none;color:var(--acc);font-size:18px;animation:rise 1.2s ease-out forwards}
+@keyframes rise{0%{transform:translate(0,0) scale(.5);opacity:1}100%{transform:translate(var(--dx),-90px) scale(1.2);opacity:0}}
+.pop{animation:popin .35s ease}
+@keyframes popin{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+#peng{transition:transform .6s cubic-bezier(.5,1.6,.5,1)}
+#ring{width:130px;height:130px;border-radius:50%;margin:12px auto;display:flex;align-items:center;justify-content:center;font-size:15px;background:var(--tint);transition:transform 4s ease-in-out}
+#mute{position:absolute;top:10px;right:10px;padding:6px 10px;background:var(--card);color:var(--burg)}
+input[type=date]{font-family:inherit;font-size:15px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero" id="hero">
+  <button id="mute" aria-label="Toggle sound"><i class="ti ti-volume" id="mi"></i></button>
+  <div style="display:flex;justify-content:center;align-items:flex-end;gap:6px;cursor:pointer" id="duo">
+    <svg class="bob" width="84" height="84" viewBox="0 0 80 80"><circle cx="20" cy="20" r="10" fill="#2C2C2A"/><circle cx="60" cy="20" r="10" fill="#2C2C2A"/><circle cx="40" cy="44" r="27" fill="#fff" stroke="#2C2C2A" stroke-width="1.5"/><ellipse cx="29" cy="41" rx="7" ry="9" fill="#2C2C2A" transform="rotate(-20 29 41)"/><ellipse cx="51" cy="41" rx="7" ry="9" fill="#2C2C2A" transform="rotate(20 51 41)"/><circle cx="30" cy="40" r="2.5" fill="#fff"/><circle cx="50" cy="40" r="2.5" fill="#fff"/><ellipse cx="40" cy="52" rx="4" ry="3" fill="#2C2C2A"/><path d="M36 57 Q40 61 44 57" stroke="#2C2C2A" stroke-width="1.5" fill="none"/><circle cx="22" cy="54" r="4" fill="#F4C0D1"/><circle cx="58" cy="54" r="4" fill="#F4C0D1"/><path d="M52 14 l4 -6 l4 6 l-4 4z" fill="#B8456A"/></svg>
+    <svg class="bob2" width="78" height="84" viewBox="0 0 80 86"><ellipse cx="40" cy="46" rx="25" ry="32" fill="#2C2C2A"/><ellipse cx="40" cy="54" rx="17" ry="23" fill="#fff"/><circle cx="32" cy="32" r="3" fill="#fff"/><circle cx="48" cy="32" r="3" fill="#fff"/><circle cx="32" cy="32" r="1.5" fill="#2C2C2A"/><circle cx="48" cy="32" r="1.5" fill="#2C2C2A"/><path d="M35 39 L45 39 L40 46 Z" fill="#EF9F27"/><circle cx="28" cy="44" r="3.5" fill="#F4C0D1"/><circle cx="52" cy="44" r="3.5" fill="#F4C0D1"/><ellipse cx="31" cy="79" rx="7" ry="3" fill="#EF9F27"/><ellipse cx="49" cy="79" rx="7" ry="3" fill="#EF9F27"/></svg>
+  </div>
+  <h1 class="serif" style="margin:8px 0 4px;font-size:28px;font-weight:400">Hi Panda</h1>
+  <p class="serif" style="color:var(--muted);margin:0;font-size:16px;font-style:italic">Dr. Zoya loading... greatness takes time.</p>
+  <p style="font-size:13px;color:var(--muted);margin:6px 0 0">tap us for a surprise · from your Penguin</p>
+</div>
+
+<div class="card" id="encCard">
+  <p class="lbl">A little note from Penguin</p>
+  <p id="msg" class="serif" style="font-size:18px;margin:0 0 14px;min-height:60px">Tap below whenever studying feels heavy, Panda.</p>
+  <button id="encBtn"><i class="ti ti-heart"></i> Penguin, say something</button>
+</div>
+
+<div class="card">
+  <p class="lbl">Open when... (tap a note)</p>
+  <div class="grid" id="notes"></div>
+</div>
+
+<div class="card" id="hugCard">
+  <p class="lbl">Hug machine</p>
+  <div style="display:flex;justify-content:center;gap:40px;align-items:flex-end;height:74px">
+    <svg width="58" height="58" viewBox="0 0 80 80"><circle cx="20" cy="20" r="10" fill="#2C2C2A"/><circle cx="60" cy="20" r="10" fill="#2C2C2A"/><circle cx="40" cy="44" r="27" fill="#fff" stroke="#2C2C2A" stroke-width="1.5"/><ellipse cx="29" cy="41" rx="7" ry="9" fill="#2C2C2A" transform="rotate(-20 29 41)"/><ellipse cx="51" cy="41" rx="7" ry="9" fill="#2C2C2A" transform="rotate(20 51 41)"/><circle cx="30" cy="40" r="2.5" fill="#fff"/><circle cx="50" cy="40" r="2.5" fill="#fff"/><ellipse cx="40" cy="52" rx="4" ry="3" fill="#2C2C2A"/><circle cx="22" cy="54" r="4" fill="#F4C0D1"/><circle cx="58" cy="54" r="4" fill="#F4C0D1"/></svg>
+    <svg id="peng" width="52" height="58" viewBox="0 0 80 86"><ellipse cx="40" cy="46" rx="25" ry="32" fill="#2C2C2A"/><ellipse cx="40" cy="54" rx="17" ry="23" fill="#fff"/><circle cx="32" cy="32" r="3" fill="#fff"/><circle cx="48" cy="32" r="3" fill="#fff"/><path d="M35 39 L45 39 L40 46 Z" fill="#EF9F27"/><circle cx="28" cy="44" r="3.5" fill="#F4C0D1"/><circle cx="52" cy="44" r="3.5" fill="#F4C0D1"/><ellipse cx="31" cy="79" rx="7" ry="3" fill="#EF9F27"/><ellipse cx="49" cy="79" rx="7" ry="3" fill="#EF9F27"/></svg>
+  </div>
+  <p style="font-size:26px;font-weight:500;margin:8px 0 2px" id="hugs">0</p>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px;min-height:20px" id="hugmsg">hugs received</p>
+  <button id="hugBtn"><i class="ti ti-heart"></i> Send me a hug</button>
+</div>
+
+<div class="card">
+  <p class="lbl">Stressed? Breathe with Penguin</p>
+  <div id="ring" class="serif">Ready, Panda?</div>
+  <button id="breathBtn"><i class="ti ti-wind"></i> Start breathing</button>
+</div>
+
+<div class="card">
+  <p class="lbl">Days until Penguin and Panda meet</p>
+  <p class="serif" style="font-size:26px;margin:0 0 4px" id="days">Soon</p>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 10px" id="dsub">Set the date we meet</p>
+  <input type="date" id="meet">
+</div>
+
+<p class="serif" style="text-align:center;font-size:14px;color:var(--muted);font-style:italic;margin:1rem 0 2rem">Saba who? There is only one Panda.</p>
+</div>
+
+<script>
+let ac=null,muted=false;
+function A(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)()}if(ac.state==='suspended')ac.resume();return ac}
+function tone(f,d,type,v,delay){if(muted)return;try{const c=A(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime+(delay||0);o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.15,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const boop=()=>{tone(660,.15,'sine',.15);tone(990,.15,'sine',.1,.07)};
+const chime=()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.4,'triangle',.08,i*.08));
+const squeak=()=>{tone(880,.1,'square',.04);tone(1320,.12,'square',.04,.08)};
+const hugS=()=>{tone(392,.5,'sine',.15);tone(494,.5,'sine',.12,.1);tone(587,.7,'sine',.12,.2)};
+document.getElementById('mute').onclick=()=>{muted=!muted;document.getElementById('mi').className='ti '+(muted?'ti-volume-off':'ti-volume');if(!muted)boop()};
+
+function hearts(el,n,x,y){for(let i=0;i<n;i++){const s=document.createElement('i');s.className='ti ti-heart ht';s.style.left=(x+Math.random()*30-15)+'px';s.style.top=y+'px';s.style.setProperty('--dx',(Math.random()*80-40)+'px');s.style.animationDelay=(i*.05)+'s';el.appendChild(s);setTimeout(()=>s.remove(),1500)}}
+function petals(el,n){for(let i=0;i<n;i++){const p=document.createElement('span');p.className='petal';p.style.left=Math.random()*100+'%';p.style.animationDuration=(3+Math.random()*3)+'s';p.style.animationDelay=(Math.random()*2)+'s';p.style.background=Math.random()<.5?'#B8456A':'#8B1E3F';el.appendChild(p);setTimeout(()=>p.remove(),8000)}}
+
+const hero=document.getElementById('hero');petals(hero,8);setInterval(()=>petals(hero,3),3000);
+document.getElementById('duo').onclick=e=>{squeak();const r=hero.getBoundingClientRect();hearts(hero,10,e.clientX-r.left,e.clientY-r.top);petals(hero,10);e.currentTarget.querySelectorAll('svg').forEach(s=>{s.classList.remove('wig');void s.offsetWidth;s.classList.add('wig')})};
+
+const msgs=["One chapter at a time, Panda. You're doing better than you think.","A bad mock test is practice, not a prediction.","Penguin is so proud of how hard you're working.","Drink water, stretch, then go destroy that Bio chapter.","Future Dr. Zoya is going to thank present Zoya.","Rest is part of the plan, not a break from it.","Rank or no rank, Penguin is staying. Forever.","After NEET: mountains, monsoon, chai, and you. That's the deal.","You're my favourite red tulip in a field of lilies.","Saba is just a myth. You are the only girl. Now go study, madam."];
+let mix=-1;
+document.getElementById('encBtn').onclick=()=>{chime();let n;do{n=Math.floor(Math.random()*msgs.length)}while(n===mix);mix=n;const m=document.getElementById('msg');m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop');m.textContent=msgs[n];const c=document.getElementById('encCard');hearts(c,6,c.offsetWidth/2,c.offsetHeight-40)};
+
+const notes=[["you bombed a mock test","One test doesn't define you, Panda. Review, reset, go again. I believe in you."],["you can't focus","Close the book for 10 minutes. Look outside, find some rain or sky, then come back."],["you miss Penguin","Penguin misses Panda more. Every study day is one day closer to us."],["you want to give up","You chose this because you care. That girl is still in there, and so am I."],["it's raining","Your favourite weather. Make chai, open the window, and study like a vintage movie heroine."],["you're jealous of Saba","Saba is fictional. Penguin has one Panda and that's final."]];
+const box=document.getElementById('notes');
+notes.forEach(([t,m])=>{const d=document.createElement('div');d.className='note';d.textContent='Open when '+t;let o=false;d.onclick=()=>{o=!o;o?chime():boop();d.classList.remove('flip');void d.offsetWidth;d.classList.add('flip');setTimeout(()=>{d.textContent=o?m:'Open when '+t},200)};box.appendChild(d)});
+
+const hm=["Penguin waddles over","Big squishy Penguin hug","Hug delivered with chai","Panda is officially loved","Okay one more, then study"];
+let h=0,hugging=false;
+document.getElementById('hugBtn').onclick=()=>{if(hugging)return;hugging=true;h++;hugS();const p=document.getElementById('peng'),c=document.getElementById('hugCard');p.style.transform='translateX(-58px) rotate(-8deg)';setTimeout(()=>{hearts(c,12,c.offsetWidth/2,70);tone(1047,.3,'triangle',.08)},500);document.getElementById('hugs').textContent=h;document.getElementById('hugmsg').textContent=hm[(h-1)%hm.length];setTimeout(()=>{p.style.transform='translateX(0)';hugging=false},1600)};
+
+const ring=document.getElementById('ring');let running=false;
+document.getElementById('breathBtn').onclick=()=>{if(running)return;running=true;let c=0;const step=()=>{if(c>=3){ring.textContent='Better, Panda?';ring.style.transform='scale(1)';chime();running=false;return}ring.textContent='Breathe in';ring.style.transform='scale(1.3)';tone(330,4,'sine',.05);setTimeout(()=>{ring.textContent='Hold';setTimeout(()=>{ring.textContent='Breathe out';ring.style.transform='scale(1)';tone(262,4,'sine',.05);setTimeout(()=>{c++;step()},4000)},2000)},4000)};step()};
+
+const meet=document.getElementById('meet');
+function showDays(v){const d=new Date(v);const t=new Date();t.setHours(0,0,0,0);d.setHours(0,0,0,0);const n=Math.round((d-t)/86400000);if(isNaN(n))return;document.getElementById('days').textContent=n>0?n+' days':(n===0?'Today':'Already together');document.getElementById('dsub').textContent=n>0?'Penguin is counting every single one':'Go hug your Penguin'}
+try{const saved=localStorage.getItem('meetDate');if(saved){meet.value=saved;showDays(saved)}}catch(e){}
+meet.onchange=e=>{boop();showDays(e.target.value);try{localStorage.setItem('meetDate',e.target.value)}catch(e){}};
+</script>
+</body>
+</html>
